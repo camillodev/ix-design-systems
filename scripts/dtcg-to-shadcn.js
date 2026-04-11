@@ -109,9 +109,20 @@ function buildShadcnVars(tokens) {
   vars.popover = vars.card;
   vars["popover-foreground"] = vars["card-foreground"];
 
-  // Border from tokens or derive
-  const borderHex = getHex(tokens.border?.color?.["border-color-1"]);
-  vars.border = borderHex || (isDarkTheme ? "#262626" : "#e5e5e5");
+  // Border — in dark themes, derive from card (slightly lighter), not from extracted border
+  // Extracted border colors are often text colors misidentified as borders
+  if (isDarkTheme) {
+    // Use a subtle dark border — slightly lighter than card
+    const cardHex = vars.card;
+    const r = parseInt(cardHex.slice(1, 3), 16);
+    const g = parseInt(cardHex.slice(3, 5), 16);
+    const b = parseInt(cardHex.slice(5, 7), 16);
+    const bump = 20;
+    vars.border = `#${Math.min(r + bump, 255).toString(16).padStart(2, "0")}${Math.min(g + bump, 255).toString(16).padStart(2, "0")}${Math.min(b + bump, 255).toString(16).padStart(2, "0")}`;
+  } else {
+    const borderHex = getHex(tokens.border?.color?.["border-color-1"]);
+    vars.border = borderHex || "#e5e5e5";
+  }
   vars.input = vars.border;
   vars.ring = primaryHex;
 
@@ -119,20 +130,18 @@ function buildShadcnVars(tokens) {
   const radii = Object.values(radius).map(r => r.$value?.value).filter(Boolean).sort((a, b) => a - b);
   const baseRadius = radii.length > 2 ? radii[Math.floor(radii.length / 2)] : radii[0] || 8;
 
-  // Build CSS
+  // Build CSS — NO @layer so theme overrides the default @layer base vars
   const lines = [
     `/* Auto-extracted theme — do not edit manually */`,
     ``,
-    `@layer base {`,
-    `  :root {`,
+    `:root {`,
   ];
 
   for (const [key, hex] of Object.entries(vars)) {
-    lines.push(`    --${key}: ${hexToHsl(hex)};`);
+    lines.push(`  --${key}: ${hexToHsl(hex)};`);
   }
 
-  lines.push(`    --radius: ${baseRadius / 16}rem;`);
-  lines.push(`  }`);
+  lines.push(`  --radius: ${baseRadius / 16}rem;`);
   lines.push(`}`);
 
   return { css: lines.join("\n"), vars, isDarkTheme, baseRadius };
