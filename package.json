@@ -6,12 +6,16 @@
   "scripts": {
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build",
-    "extract": "node scripts/extract-design-system.js"
+    "extract": "node scripts/extract-design-system.js",
+    "extract:dark": "node scripts/extract-design-system.js --dark-mode",
+    "convert": "node scripts/dtcg-to-shadcn.js"
   },
   "dependencies": {
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
+    "dembrandt": "^0.10.0",
     "lucide-react": "^0.468.0",
+    "playwright": "^1.59.1",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
     "tailwind-merge": "^2.6.0"

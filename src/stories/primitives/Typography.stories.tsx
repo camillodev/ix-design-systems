@@ -59,7 +59,7 @@ function Typography() {
 }
 
 const meta: Meta<typeof Typography> = {
-  title: "Design System/Typography",
+  title: "Primitives/Typography",
   component: Typography,
 };
 

@@ -1,5 +1,8 @@
 node_modules/
 dist/
 storybook-static/
+output/
+validation/
+.firecrawl/
 .DS_Store
 *.log
