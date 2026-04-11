@@ -50,7 +50,7 @@ function ColorPalette() {
 }
 
 const meta: Meta<typeof ColorPalette> = {
-  title: "Design System/Color Palette",
+  title: "Primitives/Color Palette",
   component: ColorPalette,
 };
 
